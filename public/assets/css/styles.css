@@ -51,6 +51,15 @@ body {
     overflow-x: hidden;
 }
 
+img,
+svg {
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
 h1, h2, h3, h4 {
     font-family: var(--font-sans);
     color: var(--navy);
@@ -107,7 +116,8 @@ a {
     gap: 11px;
     text-decoration: none;
     color: inherit;
-    flex-shrink: 0;
+    flex-shrink: 1;
+    min-width: 0;
 }
 
 .brand-mark {
@@ -166,14 +176,15 @@ a {
     display: none;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     background: var(--bg-surface);
     color: var(--navy);
     cursor: pointer;
+    flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -301,6 +312,22 @@ a {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+}
+
+.hero-content,
+.hero-media,
+.feature-card,
+.how-step-item,
+.about-content,
+.about-checklist-card,
+.form-group,
+.skill-group,
+.contact-info,
+.contact-meta,
+.detail-item,
+.skill-summary-block,
+.ref-banner-col {
+    min-width: 0;
 }
 
 .hero-media {
@@ -800,9 +827,10 @@ a {
 
 .label-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 6px 10px;
 }
 
 .char-counter {
@@ -896,9 +924,10 @@ textarea.form-control {
 
 .skill-group-header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px 10px;
 }
 
 .skill-count {
@@ -909,6 +938,7 @@ textarea.form-control {
     border: 1px solid var(--border);
     padding: 3px 9px;
     border-radius: var(--radius-sm);
+    flex-shrink: 0;
 }
 
 .pill-grid {
@@ -933,6 +963,7 @@ textarea.form-control {
 .skill-pill span {
     display: inline-flex;
     align-items: center;
+    min-height: 38px;
     padding: 7px 13px;
     font-size: 0.84rem;
     font-weight: 500;
@@ -942,6 +973,7 @@ textarea.form-control {
     border-radius: var(--radius-sm);
     transition: all var(--transition);
     user-select: none;
+    word-break: break-word;
 }
 
 .skill-pill:hover span {
@@ -1105,6 +1137,7 @@ textarea.form-control {
 .contact-meta-item strong {
     font-size: 0.9rem;
     color: var(--navy);
+    overflow-wrap: anywhere;
 }
 
 .contact-link {
@@ -1134,8 +1167,9 @@ textarea.form-control {
 
 .footer-brand {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: 4px 10px;
 }
 
 .footer-brand strong {
@@ -1238,15 +1272,18 @@ textarea.form-control {
 
 .ref-number-row {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    justify-content: center;
+    gap: 8px 10px;
 }
 
 .ref-banner-value {
-    font-size: 1.4rem;
+    font-size: clamp(1.1rem, 4vw, 1.4rem);
     font-weight: 800;
     color: var(--primary);
     letter-spacing: 0.03em;
+    overflow-wrap: anywhere;
 }
 
 .copy-ref-btn {
@@ -1363,6 +1400,7 @@ textarea.form-control {
     font-size: 0.92rem;
     font-weight: 600;
     color: var(--navy);
+    overflow-wrap: anywhere;
     word-break: break-word;
 }
 
@@ -1469,12 +1507,14 @@ textarea.form-control {
         top: 100%;
         left: 0;
         right: 0;
+        max-height: calc(100vh - 74px);
+        overflow-y: auto;
         background-color: var(--bg-surface);
         border-bottom: 1px solid var(--border);
         padding: 14px 20px 18px;
         flex-direction: column;
         align-items: stretch;
-        gap: 10px;
+        gap: 6px;
         box-shadow: var(--shadow-md);
     }
 
@@ -1482,19 +1522,17 @@ textarea.form-control {
         display: flex;
     }
 
-    .header-nav.header-nav-static {
+    .header-nav .nav-link {
         display: flex;
-        position: static;
-        flex-direction: row;
-        flex-wrap: wrap;
-        border: none;
-        padding: 0;
-        box-shadow: none;
-        gap: 12px;
+        align-items: center;
+        min-height: 44px;
+        padding: 6px 4px;
     }
 
     .nav-cta {
         width: 100%;
+        min-height: 44px;
+        margin-top: 4px;
     }
 
     .how-steps-row {
@@ -1514,9 +1552,18 @@ textarea.form-control {
         gap: 12px;
     }
 
+    .stepper-btn {
+        width: 100%;
+        min-height: 44px;
+    }
+
     .form-card,
     .document-sheet {
         padding: 22px 18px;
+    }
+
+    .form-control {
+        font-size: 16px;
     }
 
     .form-grid,
@@ -1542,12 +1589,67 @@ textarea.form-control {
         padding: 0 14px;
     }
 
+    .hero-section {
+        padding: 36px 0 40px;
+    }
+
+    .hero-grid {
+        gap: 26px;
+        margin-bottom: 32px;
+    }
+
+    .how-section {
+        padding: 44px 0;
+    }
+
+    .about-section {
+        padding: 40px 0 24px;
+    }
+
+    .form-section-wrap {
+        padding: 36px 0 48px;
+    }
+
+    .contact-section {
+        padding: 0 0 48px;
+    }
+
+    .confirmation-main {
+        padding: 28px 0 48px;
+    }
+
+    .about-content,
+    .about-checklist-card,
+    .contact-card,
+    .stepper-card,
+    .form-card,
+    .document-sheet {
+        padding: 20px 16px;
+    }
+
+    .contact-meta {
+        padding: 16px;
+    }
+
+    .card-header {
+        gap: 12px;
+        padding-bottom: 16px;
+        margin-bottom: 18px;
+    }
+
     .feature-grid {
         grid-template-columns: 1fr;
     }
 
     .stepper-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .btn {
+        white-space: normal;
+        text-align: center;
+        min-height: 44px;
     }
 
     .hero-actions {
@@ -1565,11 +1667,53 @@ textarea.form-control {
     .action-toolbar-bottom {
         flex-direction: column;
         align-items: stretch;
+        width: 100%;
     }
 
     .footer-inner {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    .footer-links {
+        gap: 12px 16px;
+    }
+}
+
+@media (max-width: 360px) {
+    .header-inner {
+        gap: 12px;
+        min-height: 66px;
+    }
+
+    .brand-mark {
+        width: 36px;
+        height: 36px;
+    }
+
+    .brand-text strong {
+        font-size: 1.02rem;
+    }
+
+    .brand-text small {
+        font-size: 0.68rem;
+    }
+
+    .about-content,
+    .about-checklist-card,
+    .contact-card,
+    .stepper-card,
+    .form-card,
+    .document-sheet {
+        padding: 18px 14px;
+    }
+
+    .skill-group {
+        padding: 14px;
+    }
+
+    .step-label {
+        font-size: 0.72rem;
     }
 }
 

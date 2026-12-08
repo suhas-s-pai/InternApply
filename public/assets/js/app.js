@@ -352,14 +352,30 @@
         const $navToggle = $('#nav-toggle-btn');
         const $primaryNav = $('#primary-nav');
         if ($navToggle.length && $primaryNav.length) {
-            $navToggle.on('click', function () {
+            function closeMobileNav() {
+                $primaryNav.removeClass('is-open');
+                $navToggle.attr('aria-expanded', 'false');
+            }
+
+            $navToggle.on('click', function (event) {
+                event.stopPropagation();
                 const isOpen = $primaryNav.toggleClass('is-open').hasClass('is-open');
                 $navToggle.attr('aria-expanded', isOpen ? 'true' : 'false');
             });
 
-            $primaryNav.find('a').on('click', function () {
-                $primaryNav.removeClass('is-open');
-                $navToggle.attr('aria-expanded', 'false');
+            $primaryNav.find('a').on('click', closeMobileNav);
+
+            $(document).on('click', function (event) {
+                if ($primaryNav.hasClass('is-open') && !$(event.target).closest('#primary-nav, #nav-toggle-btn').length) {
+                    closeMobileNav();
+                }
+            });
+
+            $(document).on('keydown', function (event) {
+                if (event.key === 'Escape' && $primaryNav.hasClass('is-open')) {
+                    closeMobileNav();
+                    $navToggle.trigger('focus');
+                }
             });
         }
 
